@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群 933591170 · 2026 年度卷宗</title>
+<style>
+:root{
+  --paper:#f1ebdf; --paper2:#e8e0d0; --ink:#1b1a18; --ink2:#5c574e; --ink3:#8f887a;
+  --red:#c23a28; --red2:#8f2a1d; --blue:#2d4a66; --gold:#a8873a;
+  --line:rgba(27,26,24,.14);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","SimSun",Georgia,serif;
+  --mono:"SF Mono","Cascadia Mono",Consolas,"DejaVu Sans Mono",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--serif); font-size:16px; line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(rgba(27,26,24,.035) 1px,transparent 1.2px),
+    radial-gradient(rgba(194,58,40,.03) 1px,transparent 1.2px);
+  background-size:26px 26px,37px 37px;
+  background-position:0 0,13px 11px;
+}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px 140px}
+header.cover{padding:72px 0 40px;border-bottom:2px solid var(--ink);position:relative}
+.stamp{
+  position:absolute;right:0;top:64px;width:132px;height:132px;border:3px solid var(--red);
+  color:var(--red);border-radius:50%;display:grid;place-items:center;text-align:center;
+  transform:rotate(-11deg);font-size:13px;line-height:1.35;letter-spacing:.06em;
+  opacity:.82;pointer-events:none
+}
+.stamp b{display:block;font-size:22px;letter-spacing:.1em}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.02;margin:14px 0 8px;font-weight:700;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--red)}
+.sub{color:var(--ink2);max-width:640px;margin:0}
+.cover .nums{display:flex;flex-wrap:wrap;gap:34px;margin-top:34px}
+.num b{display:block;font-family:var(--mono);font-size:clamp(30px,5vw,48px);line-height:1;letter-spacing:-.02em}
+.num span{font-size:12px;color:var(--ink3);letter-spacing:.14em}
+nav.toc{
+  position:sticky;top:0;z-index:30;background:rgba(241,235,223,.93);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  margin:0 -24px 0;padding:9px 24px;display:flex;gap:6px;flex-wrap:wrap;
+  font-family:var(--mono);font-size:12px
+}
+nav.toc a{color:var(--ink2);text-decoration:none;padding:3px 8px;border:1px solid transparent;border-radius:2px}
+nav.toc a:hover{color:var(--red);border-color:var(--line)}
+section{padding:64px 0 8px;border-top:1px solid var(--line);margin-top:44px}
+section:first-of-type{border-top:0}
+.hd{display:flex;align-items:baseline;gap:14px;margin-bottom:6px;flex-wrap:wrap}
+.hd h2{font-size:26px;margin:0;font-weight:700}
+.hd .no{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.2em}
+.note{color:var(--ink3);font-size:13px;margin:0 0 22px;max-width:760px}
+.card{background:rgba(255,255,255,.5);border:1px solid var(--line);padding:20px 22px}
+
+/* 日历热力 */
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(15px,1fr));gap:3px;margin:14px 0 8px}
+.cal i{display:block;aspect-ratio:1;background:var(--paper2);cursor:pointer;border-radius:1px}
+.cal i[data-l="1"]{background:#d9cbb2}.cal i[data-l="2"]{background:#c9a987}
+.cal i[data-l="3"]{background:#c07856}.cal i[data-l="4"]{background:var(--red)}
+.cal i:hover{outline:2px solid var(--ink);outline-offset:1px}
+.calinfo{font-family:var(--mono);font-size:13px;color:var(--ink2);min-height:1.8em}
+.legend{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.legend i{width:13px;height:13px;display:inline-block}
+
+/* 发言榜 */
+.rank{display:grid;gap:5px}
+.row{display:grid;grid-template-columns:34px 1fr 74px;gap:10px;align-items:center;cursor:pointer;padding:3px 6px;border-radius:2px}
+.row:hover{background:rgba(194,58,40,.07)}
+.row.on{background:rgba(194,58,40,.13)}
+.row .p{font-family:var(--mono);font-size:12px;color:var(--ink3);text-align:right}
+.row .nm{position:relative;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:15px}
+.row .bar{position:absolute;left:0;top:0;bottom:0;background:rgba(194,58,40,.13);z-index:-1}
+.row .n{font-family:var(--mono);font-size:13px;text-align:right}
+.dossier{margin-top:18px;border-top:2px solid var(--ink);padding-top:16px;display:none}
+.dossier.show{display:block}
+.dossier h3{margin:0 0 4px;font-size:22px}
+.dossier .kv{display:flex;flex-wrap:wrap;gap:26px;margin:10px 0 14px;font-family:var(--mono);font-size:13px}
+.dossier .kv b{display:block;font-size:22px;font-family:var(--mono)}
+.dossier .kv span{color:var(--ink3);font-size:11px;letter-spacing:.12em}
+.nicks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.nicks span{border:1px solid var(--line);padding:2px 8px;font-size:12px;color:var(--ink2);background:rgba(255,255,255,.6)}
+.quote{border-left:3px solid var(--red);padding:2px 0 2px 12px;margin:10px 0;font-size:15px}
+.quote time{display:block;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+
+/* 作息 */
+.clock{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;align-items:end;height:190px;margin:18px 0 6px}
+.clock div{background:var(--blue);position:relative;min-height:2px;cursor:pointer;transition:background .15s}
+.clock div:hover{background:var(--red)}
+.clock div::after{content:attr(data-h);position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--ink3)}
+.clockwrap{padding-bottom:26px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{
+  font-family:var(--mono);font-size:12px;background:transparent;border:1px solid var(--line);
+  padding:5px 12px;cursor:pointer;color:var(--ink2)
+}
+.tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pane{display:none}.pane.on{display:block}
+.pair{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.pair .n{font-family:var(--mono);color:var(--red);white-space:nowrap}
+.pair .who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 词云 */
+.cloud{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline}
+.cloud button{
+  background:none;border:0;padding:0;font-family:var(--serif);color:var(--ink);cursor:pointer;
+  line-height:1.2;border-bottom:1px solid transparent
+}
+.cloud button:hover{color:var(--red);border-bottom-color:var(--red)}
+.cloud button.on{color:var(--red);border-bottom-color:var(--red)}
+.cloud .w{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-left:3px}
+.wordinfo{margin-top:14px;font-family:var(--mono);font-size:13px;color:var(--ink2);min-height:1.6em}
+
+/* 复读机 */
+.rep{display:grid;gap:8px}
+.rep .r{display:flex;gap:12px;align-items:baseline;border-bottom:1px dashed var(--line);padding-bottom:7px}
+.rep .t{font-size:18px;font-weight:700;min-width:120px}
+.rep .m{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+.flood{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;display:none}
+.flood span{position:absolute;font-weight:700;color:var(--red);opacity:.9;animation:fl 2.4s linear forwards}
+@keyframes fl{from{transform:translateY(-10vh)}to{transform:translateY(110vh)}}
+
+/* 抽卡 */
+.slot{border:2px solid var(--ink);padding:26px 24px;min-height:150px;position:relative;background:rgba(255,255,255,.55)}
+.slot .q{font-size:20px;line-height:1.6}
+.slot .by{font-family:var(--mono);font-size:12px;color:var(--ink3);margin-top:12px}
+.slot.roll .q{opacity:.25}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{
+  font-family:var(--mono);font-size:13px;border:1px solid var(--ink);background:transparent;
+  padding:8px 16px;cursor:pointer;color:var(--ink)
+}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.red{border-color:var(--red);color:var(--red)}
+.btn.red:hover{background:var(--red);color:var(--paper)}
+
+/* 名片 */
+.marquee{display:grid;gap:14px}
+.mk{border-left:3px solid var(--blue);padding-left:12px}
+.mk .u{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.mk .list{font-size:15px;color:var(--ink2)}
+.mk .list b{color:var(--ink);font-weight:700}
+
+footer{margin-top:80px;padding-top:22px;border-top:2px solid var(--ink);font-size:13px;color:var(--ink3)}
+footer b{color:var(--ink2)}
+.cal-note{font-family:var(--mono);font-size:12px;color:var(--red)}
+@media (max-width:640px){
+  .stamp{display:none}
+  .row{grid-template-columns:28px 1fr 62px}
+  .clock{height:130px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="flood" id="flood"></div>
+<div class="wrap">
+
+<header class="cover">
+  <div class="stamp"><div><b>卷宗</b>933591170<br>年度档案</div></div>
+  <div class="kicker">GROUP 933591170 · ARCHIVE · 2026</div>
+  <h1>这个群<br>今年<em>说了多少话</em></h1>
+  <p class="sub">从 3 月 12 日到 12 月 24 日，全部文字消息统计。只算文字，图片和表情包不落文本，一条都没进来——所以「妈妈」「老婆」的榜单位置偏低，别当真。</p>
+  <div class="nums">
+    <div class="num"><b data-c="219052">0</b><span>条消息</span></div>
+    <div class="num"><b data-c="64">0</b><span>个发言人</span></div>
+    <div class="num"><b data-c="1916424">0</b><span>个字符</span></div>
+    <div class="num"><b data-c="272">0</b><span>个活跃日</span></div>
+    <div class="num"><b data-c="805">0</b><span>日均条数</span></div>
+  </div>
+</header>
+
+<nav class="toc">
+  <a href="#s1">01 热力</a><a href="#s2">02 发言榜</a><a href="#s3">03 作息</a>
+  <a href="#s4">04 @关系</a><a href="#s5">05 口头禅</a><a href="#s6">06 复读机</a>
+  <a href="#s7">07 经典</a><a href="#s8">08 名片</a><a href="#s9">09 口径</a>
+</nav>
+
+<section id="s1">
+  <div class="hd"><span class="no">01</span><h2>288 天，每天多少条</h2></div>
+  <p class="note">方格从 3 月 12 日排到 12 月 24 日，越红越多。点一下看当天条数。空白是那天一条文字都没有——6 月 7 到 16 号、6 月 25 到 30 号这两段是完全没有记录的，不是群里没人说话。</p>
+  <div class="cal" id="cal"></div>
+  <div class="calinfo" id="calinfo">点一个方格。</div>
+  <div class="legend" style="margin-top:10px">少 <i style="background:#e8e0d0"></i><i style="background:#d9cbb2"></i><i style="background:#c9a987"></i><i style="background:#c07856"></i><i style="background:#c23a28"></i> 多
+    <span class="cal-note" id="calnote"></span>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="hd"><span class="no">02</span><h2>谁话最多</h2></div>
+  <p class="note">前 30 名，条数是硬数出来的。点任何一行，下面展开这个人的档案：字数、平均每条多长、凌晨占比、换过哪些群名片、说过什么比较有节目效果的话。</p>
+  <div class="rank" id="rank"></div>
+  <div class="dossier" id="dossier"></div>
+</section>
+
+<section id="s3">
+  <div class="hd"><span class="no">03</span><h2>群里几点最吵</h2></div>
+  <p class="note">按小时分堆。18 点是全天高峰，凌晨 4、5 点基本没人，但 0 点反而有一万四千条——夜猫子全挤在零点。</p>
+  <div class="clockwrap"><div class="clock" id="clock"></div></div>
+  <div class="card" id="clockinfo" style="font-family:var(--mono);font-size:13px">鼠标放柱子上看具体条数。</div>
+  <h3 style="font-size:17px;margin:26px 0 8px">每月热度</h3>
+  <div class="mon" id="mon"></div>
+  <h3 style="font-size:17px;margin:26px 0 8px">凌晨 0–5 点占比最高的人</h3>
+  <div id="owls"></div>
+  <h3 style="font-size:17px;margin:26px 0 8px">话痨榜：平均每条最长</h3>
+  <p class="note">只算发言 300 条以上的人，不然一条长消息就上天。</p>
+  <div id="verbose"></div>
+  <h3 style="font-size:17px;margin:26px 0 8px">潜水榜</h3>
+  <p class="note">全年只说过 1–20 条的人。</p>
+  <div id="lurkers"></div>
+</section>
+
+<section id="s4">
+  <div class="hd"><span class="no">04</span><h2>谁老在 @ 人</h2></div>
+  <p class="note">从文本里抓 @ 后面的名字再映射到人。全库一共只抓到 388 处 @，能定位到人的 317 处，剩下的是「全体成员」之类。所以这个榜样本小，别拿它下定论。</p>
+  <div class="tabs" id="attabs">
+    <button data-p="p1" class="on">最爱 @ 人</button>
+    <button data-p="p2">被 @ 最多</button>
+    <button data-p="p3">互动最密的对</button>
+  </div>
+  <div class="pane on" id="p1"></div>
+  <div class="pane" id="p2"></div>
+  <div class="pane" id="p3"></div>
+</section>
+
+<section id="s5">
+  <div class="hd"><span class="no">05</span><h2>口头禅</h2></div>
+  <p class="note">点一个词看它全年出现多少次、哪一天刷得最狠。数字是文本里整词出现的次数，同一句出现三次算三次。</p>
+  <div class="cloud" id="cloud"></div>
+  <div class="wordinfo" id="wordinfo">点一个词。</div>
+  <h3 style="font-size:17px;margin:26px 0 8px">高频词（前 60）</h3>
+  <div class="cloud" id="words"></div>
+</section>
+
+<section id="s6">
+  <div class="hd"><span class="no">06</span><h2>复读机</h2></div>
+  <p class="note">同一句话连续出现 5 次以上就算一次复读。最多的是「？」，4 月 9 号连着刷了 6 次。最长连击是「羡慕」，5 月 1 号连了 11 条。</p>
+  <div class="rep" id="rep"></div>
+  <div class="btns"><button class="btn red" id="floodbtn">把最狠那句刷满屏</button><button class="btn" id="clearflood">清掉</button></div>
+</section>
+
+<section id="s7">
+  <div class="hd"><span class="no">07</span><h2>经典言论</h2></div>
+  <p class="note">从发言过百的人里每人挑两条长的、有点情绪的。抽卡机随机翻，翻到谁算谁。</p>
+  <div class="slot" id="slot">
+    <div class="q" id="slotq">按下面那个按钮。</div>
+    <div class="by" id="slotby"></div>
+  </div>
+  <div class="btns">
+    <button class="btn red" id="roll">抽一条</button>
+    <button class="btn" id="roll10">连抽十条</button>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="hd"><span class="no">08</span><h2>群名片变迁</h2></div>
+  <p class="note">群名片天天换，这些是换得最勤的几位。粗体是现在的名字。</p>
+  <div class="marquee" id="nicks"></div>
+</section>
+
+<section id="s9">
+  <div class="hd"><span class="no">09</span><h2>口径和坑</h2></div>
+  <div class="card" style="font-size:14px">
+    <p style="margin:0 0 10px"><b>数据来源</b>：QQ 历史接口，群 933591170，按 3 天一段分页拉全量，共 219052 条，覆盖 2026-03-12 08:27 到 2026-12-24 16:28。之前按月拉会卡在 20000 条上限，所以换成 3 天一段。</p>
+    <p style="margin:0 0 10px"><b>只有文字</b>：图片、表情包、动画表情、语音、视频全都不落文本，直接被丢掉。全库 22 万条里 `[图片]` 这种占位符只有 8 条，等于媒体消息一条没记。刷「妈妈」大量靠表情包那部分完全没统计。</p>
+    <p style="margin:0 0 10px"><b>有缺口</b>：6 月 7–16 日、6 月 25–30 日共 16 天完全没有记录，可能是接口丢数据也可能是真没人说话，我分不清。6 月只有 8989 条，明显比前后月少一半以上。</p>
+    <p style="margin:0 0 10px"><b>词频是近似</b>：用的是 2–6 字 n-gram，不是真分词，排名靠前的多是短语不是词。口头禅那一栏是整词计数，比较准。</p>
+    <p style="margin:0 0 10px"><b>@ 榜样本小</b>：全库只抓到 388 处 @，317 处能定位到人。群名片一直在换，名字映射会漏，漏掉的不算。</p>
+    <p style="margin:0"><b>字数</b>：去空白后的字符数，含中文英文数字标点 emoji。纯中文字符另算，1428295 个。</p>
+  </div>
+</section>
+
+<footer>
+  <p><b>群 933591170 · 2026 年度卷宗</b>　统计脚本与页面均为本地生成，数据来自本群历史接口。数字没做四舍五入，样本口径见上面第 09 节。</p>
+</footer>
+
+</div>
+<script>
+const D = {"total":{"total_messages":219052,"active_users":64,"total_chars":1916424,"total_cjk_chars":1428295,"active_days":272,"span_days":288,"missing_days":["2026-06-07","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-13","2026-06-14","2026-06-15","2026-06-16","2026-06-25","2026-06-26","2026-06-27","2026-06-28","2026-06-29","2026-06-30"],"start_date":"2026-03-12","end_date":"2026-12-24","avg_messages_per_active_day":805.34,"max_day":["2026-09-11",2182],"min_day":["2026-06-17",21]},"daily":[{"date":"2026-03-12","count":605},{"date":"2026-03-13","count":509},{"date":"2026-03-14","count":827},{"date":"2026-03-15","count":483},{"date":"2026-03-16","count":416},{"date":"2026-03-17","count":584},{"date":"2026-03-18","count":540},{"date":"2026-03-19","count":567},{"date":"2026-03-20","count":410},{"date":"2026-03-21","count":430},{"date":"2026-03-22","count":293},{"date":"2026-03-23","count":284},{"date":"2026-03-24","count":646},{"date":"2026-03-25","count":581},{"date":"2026-03-26","count":1163},{"date":"2026-03-27","count":528},{"date":"2026-03-28","count":425},{"date":"2026-03-29","count":393},{"date":"2026-03-30","count":790},{"date":"2026-03-31","count":508},{"date":"2026-04-01","count":570},{"date":"2026-04-02","count":1032},{"date":"2026-04-03","count":1076},{"date":"2026-04-04","count":566},{"date":"2026-04-05","count":395},{"date":"2026-04-06","count":382},{"date":"2026-04-07","count":695},{"date":"2026-04-08","count":765},{"date":"2026-04-09","count":673},{"date":"2026-04-10","count":823},{"date":"2026-04-11","count":385},{"date":"2026-04-12","count":426},{"date":"2026-04-13","count":923},{"date":"2026-04-14","count":488},{"date":"2026-04-15","count":302},{"date":"2026-04-16","count":876},{"date":"2026-04-17","count":529},{"date":"2026-04-18","count":848},{"date":"2026-04-19","count":328},{"date":"2026-04-20","count":546},{"date":"2026-04-21","count":415},{"date":"2026-04-22","count":902},{"date":"2026-04-23","count":1079},{"date":"2026-04-24","count":582},{"date":"2026-04-25","count":638},{"date":"2026-04-26","count":324},{"date":"2026-04-27","count":562},{"date":"2026-04-28","count":927},{"date":"2026-04-29","count":655},{"date":"2026-04-30","count":1025},{"date":"2026-05-01","count":727},{"date":"2026-05-02","count":489},{"date":"2026-05-03","count":494},{"date":"2026-05-04","count":579},{"date":"2026-05-05","count":412},{"date":"2026-05-06","count":827},{"date":"2026-05-07","count":1583},{"date":"2026-05-08","count":1287},{"date":"2026-05-09","count":1301},{"date":"2026-05-10","count":548},{"date":"2026-05-11","count":919},{"date":"2026-05-12","count":775},{"date":"2026-05-13","count":608},{"date":"2026-05-14","count":681},{"date":"2026-05-15","count":1064},{"date":"2026-05-16","count":698},{"date":"2026-05-17","count":572},{"date":"2026-05-18","count":1040},{"date":"2026-05-19","count":617},{"date":"2026-05-20","count":609},{"date":"2026-05-21","count":1406},{"date":"2026-05-22","count":1162},{"date":"2026-05-23","count":914},{"date":"2026-05-24","count":529},{"date":"2026-05-25","count":955},{"date":"2026-05-26","count":830},{"date":"2026-05-27","count":741},{"date":"2026-05-28","count":1607},{"date":"2026-05-29","count":769},{"date":"2026-05-30","count":1311},{"date":"2026-05-31","count":1250},{"date":"2026-06-01","count":701},{"date":"2026-06-02","count":1362},{"date":"2026-06-03","count":625},{"date":"2026-06-04","count":539},{"date":"2026-06-05","count":604},{"date":"2026-06-06","count":188},{"date":"2026-06-17","count":21},{"date":"2026-06-18","count":841},{"date":"2026-06-19","count":780},{"date":"2026-06-20","count":536},{"date":"2026-06-21","count":857},{"date":"2026-06-22","count":675},{"date":"2026-06-23","count":548},{"date":"2026-06-24","count":712},{"date":"2026-07-01","count":179},{"date":"2026-07-02","count":483},{"date":"2026-07-03","count":447},{"date":"2026-07-04","count":511},{"date":"2026-07-05","count":603},{"date":"2026-07-06","count":911},{"date":"2026-07-07","count":693},{"date":"2026-07-08","count":1086},{"date":"2026-07-09","count":1244},{"date":"2026-07-10","count":1427},{"date":"2026-07-11","count":1430},{"date":"2026-07-12","count":1492},{"date":"2026-07-13","count":971},{"date":"2026-07-14","count":967},{"date":"2026-07-15","count":960},{"date":"2026-07-16","count":795},{"date":"2026-07-17","count":773},{"date":"2026-07-18","count":696},{"date":"2026-07-19","count":540},{"date":"2026-07-20","count":619},{"date":"2026-07-21","count":485},{"date":"2026-07-22","count":793},{"date":"2026-07-23","count":979},{"date":"2026-07-24","count":1002},{"date":"2026-07-25","count":521},{"date":"2026-07-26","count":693},{"date":"2026-07-27","count":931},{"date":"2026-07-28","count":565},{"date":"2026-07-29","count":671},{"date":"2026-07-30","count":397},{"date":"2026-07-31","count":736},{"date":"2026-08-01","count":778},{"date":"2026-08-02","count":591},{"date":"2026-08-03","count":959},{"date":"2026-08-04","count":976},{"date":"2026-08-05","count":1181},{"date":"2026-08-06","count":820},{"date":"2026-08-07","count":497},{"date":"2026-08-08","count":770},{"date":"2026-08-09","count":747},{"date":"2026-08-10","count":931},{"date":"2026-08-11","count":816},{"date":"2026-08-12","count":838},{"date":"2026-08-13","count":769},{"date":"2026-08-14","count":551},{"date":"2026-08-15","count":770},{"date":"2026-08-16","count":394},{"date":"2026-08-17","count":487},{"date":"2026-08-18","count":380},{"date":"2026-08-19","count":850},{"date":"2026-08-20","count":1146},{"date":"2026-08-21","count":937},{"date":"2026-08-22","count":511},{"date":"2026-08-23","count":907},{"date":"2026-08-24","count":1143},{"date":"2026-08-25","count":2023},{"date":"2026-08-26","count":1182},{"date":"2026-08-27","count":533},{"date":"2026-08-28","count":650},{"date":"2026-08-29","count":405},{"date":"2026-08-30","count":784},{"date":"2026-08-31","count":624},{"date":"2026-09-01","count":997},{"date":"2026-09-02","count":569},{"date":"2026-09-03","count":931},{"date":"2026-09-04","count":800},{"date":"2026-09-05","count":947},{"date":"2026-09-06","count":1044},{"date":"2026-09-07","count":923},{"date":"2026-09-08","count":847},{"date":"2026-09-09","count":1330},{"date":"2026-09-10","count":976},{"date":"2026-09-11","count":2182},{"date":"2026-09-12","count":459},{"date":"2026-09-13","count":933},{"date":"2026-09-14","count":771},{"date":"2026-09-15","count":829},{"date":"2026-09-16","count":863},{"date":"2026-09-17","count":568},{"date":"2026-09-18","count":976},{"date":"2026-09-19","count":567},{"date":"2026-09-20","count":574},{"date":"2026-09-21","count":540},{"date":"2026-09-22","count":577},{"date":"2026-09-23","count":561},{"date":"2026-09-24","count":1309},{"date":"2026-09-25","count":640},{"date":"2026-09-26","count":536},{"date":"2026-09-27","count":279},{"date":"2026-09-28","count":439},{"date":"2026-09-29","count":445},{"date":"2026-09-30","count":774},{"date":"2026-10-01","count":710},{"date":"2026-10-02","count":615},{"date":"2026-10-03","count":1038},{"date":"2026-10-04","count":552},{"date":"2026-10-05","count":581},{"date":"2026-10-06","count":856},{"date":"2026-10-07","count":903},{"date":"2026-10-08","count":695},{"date":"2026-10-09","count":764},{"date":"2026-10-10","count":1045},{"date":"2026-10-11","count":1352},{"date":"2026-10-12","count":2097},{"date":"2026-10-13","count":1308},{"date":"2026-10-14","count":1610},{"date":"2026-10-15","count":1437},{"date":"2026-10-16","count":973},{"date":"2026-10-17","count":845},{"date":"2026-10-18","count":1172},{"date":"2026-10-19","count":512},{"date":"2026-10-20","count":896},{"date":"2026-10-21","count":1504},{"date":"2026-10-22","count":739},{"date":"2026-10-23","count":483},{"date":"2026-10-24","count":790},{"date":"2026-10-25","count":636},{"date":"2026-10-26","count":783},{"date":"2026-10-27","count":1348},{"date":"2026-10-28","count":1142},{"date":"2026-10-29","count":735},{"date":"2026-10-30","count":1204},{"date":"2026-10-31","count":1046},{"date":"2026-11-01","count":639},{"date":"2026-11-02","count":561},{"date":"2026-11-03","count":1124},{"date":"2026-11-04","count":1002},{"date":"2026-11-05","count":1175},{"date":"2026-11-06","count":595},{"date":"2026-11-07","count":454},{"date":"2026-11-08","count":519},{"date":"2026-11-09","count":872},{"date":"2026-11-10","count":785},{"date":"2026-11-11","count":482},{"date":"2026-11-12","count":702},{"date":"2026-11-13","count":1220},{"date":"2026-11-14","count":626},{"date":"2026-11-15","count":642},{"date":"2026-11-16","count":547},{"date":"2026-11-17","count":898},{"date":"2026-11-18","count":1131},{"date":"2026-11-19","count":753},{"date":"2026-11-20","count":728},{"date":"2026-11-21","count":813},{"date":"2026-11-22","count":440},{"date":"2026-11-23","count":528},{"date":"2026-11-24","count":785},{"date":"2026-11-25","count":1319},{"date":"2026-11-26","count":1017},{"date":"2026-11-27","count":1079},{"date":"2026-11-28","count":753},{"date":"2026-11-29","count":671},{"date":"2026-11-30","count":384},{"date":"2026-12-01","count":1311},{"date":"2026-12-02","count":877},{"date":"2026-12-03","count":961},{"date":"2026-12-04","count":730},{"date":"2026-12-05","count":521},{"date":"2026-12-06","count":1003},{"date":"2026-12-07","count":873},{"date":"2026-12-08","count":748},{"date":"2026-12-09","count":1103},{"date":"2026-12-10","count":817},{"date":"2026-12-11","count":718},{"date":"2026-12-12","count":807},{"date":"2026-12-13","count":332},{"date":"2026-12-14","count":1538},{"date":"2026-12-15","count":1233},{"date":"2026-12-16","count":1094},{"date":"2026-12-17","count":1083},{"date":"2026-12-18","count":1004},{"date":"2026-12-19","count":742},{"date":"2026-12-20","count":1201},{"date":"2026-12-21","count":1198},{"date":"2026-12-22","count":2007},{"date":"2026-12-23","count":2135},{"date":"2026-12-24","count":653}],"hourly":[{"hour":0,"count":14157},{"hour":1,"count":9710},{"hour":2,"count":5936},{"hour":3,"count":2558},{"hour":4,"count":589},{"hour":5,"count":291},{"hour":6,"count":325},{"hour":7,"count":862},{"hour":8,"count":3187},{"hour":9,"count":7550},{"hour":10,"count":8716},{"hour":11,"count":11881},{"hour":12,"count":11018},{"hour":13,"count":10043},{"hour":14,"count":10298},{"hour":15,"count":13146},{"hour":16,"count":14798},{"hour":17,"count":15680},{"hour":18,"count":17967},{"hour":19,"count":16146},{"hour":20,"count":12901},{"hour":21,"count":9006},{"hour":22,"count":9039},{"hour":23,"count":13248}],"top_speakers":[{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","count":28202,"chars":267551,"avg_len":9.49},{"uid":"3093043182","name":"awman","count":18010,"chars":124770,"avg_len":6.93},{"uid":"2630687672","name":"郁金香没有我银金香","count":15889,"chars":117429,"avg_len":7.39},{"uid":"3609319427","name":"学校的你超萌","count":14258,"chars":168038,"avg_len":11.79},{"uid":"2056406244","name":"Kinpika","count":14115,"chars":104210,"avg_len":7.38},{"uid":"1254162392","name":"FrostSun","count":13632,"chars":127869,"avg_len":9.38},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","count":13495,"chars":110500,"avg_len":8.19},{"uid":"1909794429","name":"她喜欢比赛挑单","count":12947,"chars":83324,"avg_len":6.44},{"uid":"2180519541","name":"别逗你伟哥笑了","count":11180,"chars":119885,"avg_len":10.72},{"uid":"577430840","name":"若葉睦","count":10967,"chars":76646,"avg_len":6.99},{"uid":"2624339521","name":"曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","count":9344,"chars":74320,"avg_len":7.95},{"uid":"2162866339","name":"欢迎加入阿库西斯教","count":6580,"chars":36597,"avg_len":5.56},{"uid":"2361417093","name":"哞哞哞","count":5753,"chars":128198,"avg_len":22.28},{"uid":"3079410534","name":"哈基哈基哈基米","count":4401,"chars":23303,"avg_len":5.29},{"uid":"2944491541","name":"Q群管家","count":4384,"chars":23190,"avg_len":5.29},{"uid":"3101300450","name":"FZ","count":4279,"chars":32133,"avg_len":7.51},{"uid":"3493009169","name":"爻光🤤","count":3829,"chars":34471,"avg_len":9.0},{"uid":"323783165","name":"Kinpika","count":2959,"chars":22629,"avg_len":7.65},{"uid":"3215167353","name":"鼹鼠","count":2698,"chars":23759,"avg_len":8.81},{"uid":"2863109045","name":"西关只抽王康祈祖","count":2302,"chars":18824,"avg_len":8.18},{"uid":"3382483725","name":"[Anti-Rain]BabeL_Wiš'adel⁧DA☆ZE⁦","count":1719,"chars":11644,"avg_len":6.77},{"uid":"2213881813","name":"懿逝、","count":1679,"chars":12234,"avg_len":7.29},{"uid":"1527109126","name":"别调P","count":1488,"chars":11147,"avg_len":7.49},{"uid":"1497240827","name":"你已被移出群聊。                                   ,","count":1393,"chars":10161,"avg_len":7.29},{"uid":"1352145816","name":"wang","count":1354,"chars":9368,"avg_len":6.92},{"uid":"2653872567","name":"打不溜","count":1352,"chars":11419,"avg_len":8.45},{"uid":"164774283","name":"Afu","count":1229,"chars":7634,"avg_len":6.21},{"uid":"2094509398","name":"tomorin","count":1151,"chars":10861,"avg_len":9.44},{"uid":"617060622","name":"红魔馆势力是一只蠢果","count":994,"chars":7162,"avg_len":7.21},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","count":917,"chars":9730,"avg_len":10.61}],"night_owls":[{"uid":"840702629","name":"vox轰噪引擎","total":220,"night":108,"ratio":0.4909},{"uid":"2361417093","name":"哞哞哞","total":5753,"night":1656,"ratio":0.2878},{"uid":"1951380840","name":"黑玫瑰ら.Rose°","total":449,"night":115,"ratio":0.2561},{"uid":"3101300450","name":"FZ","total":4279,"night":1090,"ratio":0.2547},{"uid":"3609319427","name":"学校的你超萌","total":14258,"night":3142,"ratio":0.2204},{"uid":"3215167353","name":"鼹鼠","total":2698,"night":570,"ratio":0.2113},{"uid":"296662647","name":"要是让我积极进取就好了","total":310,"night":64,"ratio":0.2065},{"uid":"2959446627","name":"湘西萝莉小学","total":190,"night":39,"ratio":0.2053},{"uid":"2863109045","name":"西关只抽王康祈祖","total":2302,"night":463,"ratio":0.2011},{"uid":"1254162392","name":"FrostSun","total":13632,"night":2735,"ratio":0.2006}],"verbose":[{"uid":"2100258399","name":"基米奈","count":610,"chars":36593,"avg_len":59.99},{"uid":"2361417093","name":"哞哞哞","count":5753,"chars":128198,"avg_len":22.28},{"uid":"296662647","name":"要是让我积极进取就好了","count":310,"chars":5247,"avg_len":16.93},{"uid":"3609319427","name":"学校的你超萌","count":14258,"chars":168038,"avg_len":11.79},{"uid":"2180519541","name":"别逗你伟哥笑了","count":11180,"chars":119885,"avg_len":10.72},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","count":917,"chars":9730,"avg_len":10.61},{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","count":28202,"chars":267551,"avg_len":9.49},{"uid":"2094509398","name":"tomorin","count":1151,"chars":10861,"avg_len":9.44},{"uid":"1254162392","name":"FrostSun","count":13632,"chars":127869,"avg_len":9.38},{"uid":"3493009169","name":"爻光🤤","count":3829,"chars":34471,"avg_len":9.0},{"uid":"3215167353","name":"鼹鼠","count":2698,"chars":23759,"avg_len":8.81},{"uid":"3467230187","name":"南宫糸榷","count":802,"chars":7055,"avg_len":8.8},{"uid":"2454317069","name":"yy（wyf即刻自刎归天）","count":816,"chars":6903,"avg_len":8.46},{"uid":"2653872567","name":"打不溜","count":1352,"chars":11419,"avg_len":8.45},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","count":13495,"chars":110500,"avg_len":8.19}],"lurkers":[{"uid":"2077556962","name":"Sliver","count":1},{"uid":"2912139497","name":"stranger","count":2},{"uid":"1523027623","name":"M.W.G","count":3},{"uid":"3889894088","name":"Lain_bot","count":3},{"uid":"2777097081","name":"爱莉希雅由我来守护！","count":5},{"uid":"1907724692","name":"杰色第二天","count":8},{"uid":"1942632178","name":"这人真非","count":11},{"uid":"749723848","name":"潮汐","count":11},{"uid":"1156230120","name":"霓虹灯下.","count":13},{"uid":"3426630573","name":"月月月","count":16},{"uid":"478759347","name":"thy","count":16},{"uid":"3246268078","name":"群唯一指定荧单推人","count":19}],"words":[{"word":"不是","count":4689},{"word":"知道","count":2181},{"word":"给我","count":2003},{"word":"感觉","count":1718},{"word":"直接","count":1613},{"word":"不好","count":1535},{"word":"神了","count":1445},{"word":"不能","count":1388},{"word":"看看","count":1337},{"word":"不知道","count":1283},{"word":"为什么","count":1224},{"word":"喜欢","count":1179},{"word":"游戏","count":1141},{"word":"我去","count":1125},{"word":"今天","count":1012},{"word":"反正","count":987},{"word":"神人","count":983},{"word":"有点","count":977},{"word":"确实","count":961},{"word":"东西","count":953},{"word":"666","count":937},{"word":"不过","count":928},{"word":"不会","count":917},{"word":"晚上","count":917},{"word":"何意味","count":890},{"word":"送我","count":881},{"word":"是我","count":869},{"word":"都是","count":867},{"word":"之前","count":862},{"word":"也是","count":845},{"word":"我就","count":830},{"word":"有没有","count":814},{"word":"草","count":799},{"word":"这种","count":796},{"word":"没绷住","count":789},{"word":"ai","count":786},{"word":"不如","count":780},{"word":"老婆","count":753},{"word":"上班","count":748},{"word":"不到","count":734},{"word":"羡慕","count":733},{"word":"好看","count":724},{"word":"就行","count":718},{"word":"哔哩","count":716},{"word":"明天","count":711},{"word":"阿肥","count":710},{"word":"死了","count":702},{"word":"不行","count":691},{"word":"又不","count":685},{"word":"我这","count":683},{"word":"什么时候","count":675},{"word":"问题","count":673},{"word":"我没","count":668},{"word":"觉得","count":665},{"word":"不要","count":664},{"word":"能不能","count":657},{"word":"不用","count":638},{"word":"看到","count":633},{"word":"怎么不","count":624},{"word":"是吧","count":620},{"word":"一点","count":610},{"word":"竭力","count":608},{"word":"玩意","count":607},{"word":"是什么","count":603},{"word":"没事","count":600},{"word":"要不","count":599},{"word":"10","count":596},{"word":"来着","count":593},{"word":"要是","count":591},{"word":"干嘛","count":589},{"word":"在哪","count":589},{"word":"两个","count":588},{"word":"个人","count":585},{"word":"up","count":577},{"word":"不赖","count":576},{"word":"你看","count":566},{"word":"还在","count":562},{"word":"一次","count":552},{"word":"时间","count":549},{"word":"其实","count":549},{"word":"还不","count":548},{"word":"手机","count":548},{"word":"也没","count":548},{"word":"还能","count":547},{"word":"睡觉","count":546},{"word":"而且","count":544},{"word":"说是","count":543},{"word":"你怎么","count":541},{"word":"不想","count":541},{"word":"小时","count":541},{"word":"塔科夫","count":536},{"word":"ts","count":536},{"word":"记得","count":535},{"word":"我一","count":532},{"word":"出去","count":532},{"word":"几个","count":531},{"word":"天天","count":530},{"word":"真是","count":527},{"word":"我在","count":525},{"word":"更新","count":524}],"catchphrases":[{"word":"神了","count":1445},{"word":"神人","count":983},{"word":"何意味","count":890},{"word":"草","count":799},{"word":"没绷住","count":789},{"word":"老婆","count":753},{"word":"群友","count":346},{"word":"笑死","count":289},{"word":"妈妈","count":221},{"word":"逆天","count":179},{"word":"我超","count":166},{"word":"绷不住","count":86},{"word":"哈基米","count":78},{"word":"哈气","count":43},{"word":"曼波","count":31},{"word":"急了","count":27},{"word":"爸爸","count":22},{"word":"凑企鹅","count":21},{"word":"笑嘻","count":13}],"en_tokens":[{"word":"666","count":937},{"word":"ai","count":786},{"word":"10","count":596},{"word":"up","count":577},{"word":"ts","count":536},{"word":"20","count":491},{"word":"12","count":489},{"word":"aw","count":456},{"word":"yysy","count":411},{"word":"30","count":375},{"word":"thy","count":350},{"word":"11","count":321},{"word":"scav","count":303},{"word":"mod","count":287},{"word":"15","count":283},{"word":"pmc","count":282},{"word":"50","count":277},{"word":"hyw","count":270},{"word":"byd","count":257},{"word":"qq","count":253},{"word":"hd2","count":252},{"word":"sb","count":236},{"word":"shz","count":232},{"word":"ba","count":227},{"word":"pve","count":227},{"word":"05","count":223},{"word":"mc","count":218},{"word":"ok","count":216},{"word":"06","count":214},{"word":"16","count":213},{"word":"boss","count":211},{"word":"tm","count":211},{"word":"25","count":205},{"word":"07","count":198},{"word":"02","count":192},{"word":"cs","count":189},{"word":"23","count":187},{"word":"njt","count":184},{"word":"100","count":177},{"word":"cos","count":177}],"at_out":[{"uid":"2361417093","name":"哞哞哞","count":48},{"uid":"2180519541","name":"别逗你伟哥笑了","count":32},{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","count":26},{"uid":"3093043182","name":"awman","count":24},{"uid":"3101300450","name":"FZ","count":22},{"uid":"2630687672","name":"郁金香没有我银金香","count":21},{"uid":"1497240827","name":"你已被移出群聊。                                   ,","count":17},{"uid":"1909794429","name":"她喜欢比赛挑单","count":16},{"uid":"2233753054","name":"Akko","count":14},{"uid":"577430840","name":"若葉睦","count":14},{"uid":"3609319427","name":"学校的你超萌","count":13},{"uid":"3215167353","name":"鼹鼠","count":12},{"uid":"2944491541","name":"Q群管家","count":8},{"uid":"2162866339","name":"欢迎加入阿库西斯教","count":5},{"uid":"164774283","name":"Afu","count":5},{"uid":"1951380840","name":"黑玫瑰ら.Rose°","count":5},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","count":4},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","count":3},{"uid":"1254162392","name":"FrostSun","count":3},{"uid":"2624339521","name":"曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","count":2}],"at_in":[{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","count":58},{"uid":"1254162392","name":"FrostSun","count":36},{"uid":"2056406244","name":"Kinpika","count":35},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","count":25},{"uid":"3093043182","name":"awman","count":25},{"uid":"2180519541","name":"别逗你伟哥笑了","count":22},{"uid":"577430840","name":"若葉睦","count":16},{"uid":"2361417093","name":"哞哞哞","count":14},{"uid":"2944491541","name":"Q群管家","count":11},{"uid":"3101300450","name":"FZ","count":10},{"uid":"1909794429","name":"她喜欢比赛挑单","count":9},{"uid":"3609319427","name":"学校的你超萌","count":7},{"uid":"1527109126","name":"别调P","count":5},{"uid":"1352145816","name":"wang","count":3},{"uid":"1632498290","name":"Remilia","count":3},{"uid":"2485185744","name":"千绪","count":2},{"uid":"2854210995","name":"AXBot","count":2},{"uid":"323783165","name":"Kinpika","count":2},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","count":2},{"uid":"2630687672","name":"郁金香没有我银金香","count":2}],"at_pairs":[{"a_uid":"2180519541","a_name":"别逗你伟哥笑了","b_uid":"2361417093","b_name":"哞哞哞","count":23},{"a_uid":"2361417093","a_name":"哞哞哞","b_uid":"2448378685","b_name":"挖矿不关连锁导致女大舍友全身酸痛","count":14},{"a_uid":"209379771","a_name":"买了日系熟女抱枕寄来的是高市早苗","b_uid":"3093043182","b_name":"awman","count":12},{"a_uid":"2180519541","a_name":"别逗你伟哥笑了","b_uid":"2448378685","b_name":"挖矿不关连锁导致女大舍友全身酸痛","count":10},{"a_uid":"1254162392","a_name":"FrostSun","b_uid":"1497240827","b_name":"你已被移出群聊。                                   ,","count":10},{"a_uid":"1254162392","a_name":"FrostSun","b_uid":"3215167353","b_name":"鼹鼠","count":10},{"a_uid":"1254162392","a_name":"FrostSun","b_uid":"3609319427","b_name":"学校的你超萌","count":10},{"a_uid":"2448378685","a_name":"挖矿不关连锁导致女大舍友全身酸痛","b_uid":"2630687672","b_name":"郁金香没有我银金香","count":8},{"a_uid":"2056406244","a_name":"Kinpika","b_uid":"3101300450","b_name":"FZ","count":8},{"a_uid":"2056406244","a_name":"Kinpika","b_uid":"2448378685","b_name":"挖矿不关连锁导致女大舍友全身酸痛","count":7},{"a_uid":"209379771","a_name":"买了日系熟女抱枕寄来的是高市早苗","b_uid":"2448378685","b_name":"挖矿不关连锁导致女大舍友全身酸痛","count":5},{"a_uid":"2448378685","a_name":"挖矿不关连锁导致女大舍友全身酸痛","b_uid":"3101300450","b_name":"FZ","count":5},{"a_uid":"2361417093","a_name":"哞哞哞","b_uid":"3093043182","b_name":"awman","count":5},{"a_uid":"2448378685","a_name":"挖矿不关连锁导致女大舍友全身酸痛","b_uid":"577430840","b_name":"若葉睦","count":5},{"a_uid":"2233753054","a_name":"Akko","b_uid":"2448378685","b_name":"挖矿不关连锁导致女大舍友全身酸痛","count":4}],"peak_moments":{"老婆":{"date":"2026-12-24","count":29,"total_hits":755,"days":224,"top3":[{"date":"2026-12-24","count":29},{"date":"2026-10-11","count":14},{"date":"2026-12-23","count":14}]},"妈妈":{"date":"2026-12-23","count":15,"total_hits":219,"days":115,"top3":[{"date":"2026-12-23","count":15},{"date":"2026-11-28","count":9},{"date":"2026-09-05","count":8}]}},"monthly":[{"month":"2026-03","count":10982,"users":45},{"month":"2026-04","count":19737,"users":47},{"month":"2026-05","count":27304,"users":51},{"month":"2026-06","count":8989,"users":45},{"month":"2026-07","count":24600,"users":44},{"month":"2026-08","count":24950,"users":48},{"month":"2026-09","count":24186,"users":44},{"month":"2026-10","count":30371,"users":48},{"month":"2026-11","count":23244,"users":47},{"month":"2026-12","count":24689,"users":43}],"repeats_by_msgs":[{"text":"？","count":38,"messages":38,"max_streak":6,"date":"2026-04-09"},{"text":"羡慕","count":21,"messages":21,"max_streak":11,"date":"2026-05-01"},{"text":"好","count":18,"messages":18,"max_streak":7,"date":"2026-05-08"},{"text":"送我","count":16,"messages":16,"max_streak":6,"date":"2026-03-23"},{"text":"起床","count":16,"messages":16,"max_streak":6,"date":"2026-03-30"},{"text":"对","count":13,"messages":13,"max_streak":7,"date":"2026-08-09"},{"text":"懒得喷了","count":12,"messages":12,"max_streak":12,"date":"2026-10-05"},{"text":"年纪轻轻有老婆有房","count":10,"messages":10,"max_streak":10,"date":"2026-04-04"},{"text":"神人","count":10,"messages":10,"max_streak":5,"date":"2026-05-30"},{"text":"别睡","count":10,"messages":10,"max_streak":10,"date":"2026-08-07"},{"text":"明天几点去吃肉","count":10,"messages":10,"max_streak":10,"date":"2026-12-18"},{"text":"等会","count":9,"messages":9,"max_streak":9,"date":"2026-08-31"},{"text":"二次元。。。","count":9,"messages":9,"max_streak":9,"date":"2026-11-16"},{"text":"srydshwdm","count":8,"messages":8,"max_streak":8,"date":"2026-03-28"},{"text":"🐖","count":8,"messages":8,"max_streak":8,"date":"2026-03-31"},{"text":"萝莉控","count":8,"messages":8,"max_streak":8,"date":"2026-08-23"},{"text":"aw你也来","count":8,"messages":8,"max_streak":8,"date":"2026-09-13"},{"text":"从sry身上下去","count":8,"messages":8,"max_streak":8,"date":"2026-10-04"},{"text":"好无聊哦","count":8,"messages":8,"max_streak":8,"date":"2026-11-18"},{"text":"猎奇","count":8,"messages":8,"max_streak":8,"date":"2026-11-27"}],"classics":[{"uid":"3121342626","name":"超车打双闪，左右都能转","ts":"2026-06-21 23:26:36","text":"他妈的竭力，艾特我过去看这种大粪？！"},{"uid":"3121342626","name":"超车打双闪，左右都能转","ts":"2026-12-20 12:40:58","text":"弹幕飘过这句话的时候把我笑死了"},{"uid":"577430840","name":"若葉睦","ts":"2026-06-20 02:04:24","text":"扩列一个米哈游游玩家，要求： 不ky 不开盒 不沾仙 不造谣 不见证 不无脑 不冲二创 不偷盘子 不当嘉豪 不文化输出 "},{"uid":"2162866339","name":"欢迎加入阿库西斯教","ts":"2026-08-18 23:29:06","text":"你们七夕约会可以带上我吗，我坐在旁边吃，一句话不说，你们约会肯定不好意思吃太多，那不是浪费了吗，我去，我是饭桶，可以不用"},{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","ts":"2026-09-05 13:38:23","text":"真拿你没办法，坐好了，我要开始吟唱了。奥德赛时期， NPD原生家庭 有问题，阴湿破碎INFP， 解离躯体化焦虑 内耗高敏"},{"uid":"2448378685","name":"挖矿不关连锁导致女大舍友全身酸痛","ts":"2026-11-12 10:06:54","text":"什么，你玩vrc？哦哦哦，最近vrc还挺火的，就是那个假装自己是妹子给人草的那个游戏对吧！懂得懂得，不好意思我不太玩这类"},{"uid":"1909794429","name":"她喜欢比赛挑单","ts":"2026-10-26 03:32:37","text":"情人节没经验来看好了，细节教学在这里 20:00《我绝对不会碰你》 20:15 《你好香啊》 20:30 《我可以亲你一"},{"uid":"1909794429","name":"她喜欢比赛挑单","ts":"2026-12-13 02:10:50","text":"真是拿你没办法，坐好喽？ “【加特林哨戒炮】【机枪哨戒炮】【自动哨戒炮】【火箭哨戒炮】” 此刻，巨型者🤖明白，再没有任何"},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","ts":"2026-08-19 20:25:52","text":"你怎么拿我壁纸当头像喵？这是你吗？这就是你！我草饲你！（）"},{"uid":"542652010","name":"群肥猫，时不时来群里摸鱼","ts":"2026-07-16 17:47:55","text":"真得考虑下我之前说的那个想法吧，找个稳定点的版本，多装点娱乐mod趣味mod啥的，以长期维护为目的，让群友能上线有事做，"},{"uid":"3093043182","name":"awman","ts":"2026-10-22 15:37:45","text":"请停止下跌，我需要这笔钱交社保！ Please stop falling, I need this money to p"},{"uid":"3093043182","name":"awman","ts":"2026-11-13 12:28:11","text":"他们要我造显卡，我造了很多很多显卡 造显卡怎么是害你呢“太多了，装不了……我装不下，总统也装不下……好多，好多，都装不下"},{"uid":"3493009169","name":"爻光🤤","ts":"2026-05-27 00:29:46","text":"我要一些奥尔良烤翅和葡式蛋挞，一大份上好的原味鸡汉堡，加上所有的薯条鸡米花，再浇上浓浓的土豆泥，另外再来一大杯冰镇可乐"},{"uid":"3493009169","name":"爻光🤤","ts":"2026-05-11 12:02:40","text":"女儿开学典礼你没参加😡 女儿典礼演讲你没到场😡 女儿演唱会你没去参加😡 女儿拯救拉海洛你没在😡 女儿孤独时你还是缺席😡 "},{"uid":"2863109045","name":"西关只抽王康祈祖","ts":"2026-04-30 15:29:55","text":"你们明天就要去CP/音律联觉/星铁LAND/萤火虫/AM03/CGF/世界线了吧，那种我从来没去过的高级地方，领着我从来"},{"uid":"2863109045","name":"西关只抽王康祈祖","ts":"2026-05-18 18:50:25","text":"一、户籍家庭（2026 现行标准） 必须同时满足 4 条 ： 1. 户籍：申请人及共同申请人有广州城镇户籍并在穗工作/居"},{"uid":"2959446627","name":"湘西萝莉小学","ts":"2026-07-04 17:31:18","text":"只有我一个人发现程序员和另一个传统职业简直一模一样吗。 第一都是吃青春饭，岁数大了就会被嫌弃。 第二，干久了容易得病。 "},{"uid":"2959446627","name":"湘西萝莉小学","ts":"2026-08-01 13:21:11","text":"8月到现在一把飞机没打，看来是戒成功了👍👍👍自律的感觉真好👍👍👍 8月到现在一把飞机没打，看来是戒成功了👍👍👍自律的感觉"},{"uid":"2233753054","name":"Akko","ts":"2026-08-27 17:06:19","text":"@学校的你超萌 byd gpt luna 又道德限制不给我破解 am 的音乐文件"},{"uid":"2233753054","name":"Akko","ts":"2026-09-18 10:11:18","text":"📊 Command Code · 用量播报 🔄 5小时窗口已自动重新激活（模型 xiaomi/mimo-v2.5） ⏱ "},{"uid":"2094509398","name":"tomorin","ts":"2026-04-19 12:27:39","text":"嘉豪又是啥新梗，最近注意力都放在中东局势、股票大A、石油黄金上面了，真是越来越跟不上你们的潮流了 我平常不太刷国内抖音，"},{"uid":"2094509398","name":"tomorin","ts":"2026-04-22 05:15:57","text":"嘉豪又是啥新梗，最近注意力都放在中东局势、股票大A、石油黄金上面了，真是越来越跟不上你们的潮流了，我平常不太刷国内抖音，"},{"uid":"2624339521","name":"曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","ts":"2026-03-31 18:41:45","text":"何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味何意味"},{"uid":"2624339521","name":"曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","ts":"2026-08-17 12:30:34","text":"你们七夕约会可以带上我吗？我就坐在旁边吃，一句话不说，你们约会肯定不好意思吃太多，那不是浪费了吗？正好我是饭桶，带上我的"},{"uid":"2056406244","name":"Kinpika","ts":"2026-09-30 16:58:57","text":"奥特曼 S.H.Figuarts系列 10周年纪念！商品化希望投票结果前10名发表（排名不分先后）！ 商品化决定角色发表"},{"uid":"2056406244","name":"Kinpika","ts":"2026-11-19 12:13:22","text":"《GTA6 延期六年，只因为一个它不敢提的名字》 2013年，GTA5 发售，洛圣都封神。 庆功宴上，R星举杯：“GTA"},{"uid":"3609319427","name":"学校的你超萌","ts":"2026-11-12 10:06:19","text":"什么，你玩vrc？哦哦哦，最近vrc还挺火的，就是那个假装自己是妹子给人草的那个游戏对吧！懂得懂得，不好意思我不太玩这类"},{"uid":"3609319427","name":"学校的你超萌","ts":"2026-06-01 17:38:17","text":"对不起，各位哥哥姐姐，其实我一直在欺骗你们。伪装成一个大人真的好累啊，每天都要在意自己的言行举止，假装看得懂论文和财报。"},{"uid":"1254162392","name":"FrostSun","ts":"2026-11-12 10:05:46","text":"什么，你玩vrc？哦哦哦，最近vrc还挺火的，就是那个假装自己是妹子给人草的那个游戏对吧！懂得懂得，不好意思我不太玩这类"},{"uid":"1254162392","name":"FrostSun","ts":"2026-07-20 11:55:24","text":"我曾经听说，帽子再破旧也要佩戴在头上，鞋子再华丽也要置于脚下，您今天用对待人的礼节对待狸奴，您又用什么来对待人呢?尊重生"},{"uid":"1497240827","name":"你已被移出群聊。                                   ,","ts":"2026-08-18 23:34:39","text":"你们七夕约会可以带上我吗，我坐在旁边吃，一句话不说，你们约会肯定不好意思吃太多，那不是浪费了吗，我去，我是饭桶，可以不用"},{"uid":"1497240827","name":"你已被移出群聊。                                   ,","ts":"2026-08-31 19:01:54","text":"小SEAF们好！ 今晚八点，由真理部、团结部、超级地球广播联合制作的《民主第一课》将于八点播出，请小SEAF们在潜兵的陪"},{"uid":"3079410534","name":"哈基哈基哈基米","ts":"2026-04-19 12:28:08","text":"嘉豪又是啥新梗，最近注意力都放在中东局势、股票大A、石油黄金上面了，真是越来越跟不上你们的潮流了 我平常不太刷国内抖音，"},{"uid":"3079410534","name":"哈基哈基哈基米","ts":"2026-06-01 17:38:48","text":"对不起，各位哥哥姐姐，其实我一直在欺骗你们。伪装成一个大人真的好累啊，每天都要在意自己的言行举止，假装看得懂论文和财报。"},{"uid":"2630687672","name":"郁金香没有我银金香","ts":"2026-03-17 14:44:31","text":"啊哈！CCMT！金发先生！这瓶镶钻版古董龙舌兰酒真是太赞了。像这样的好酒应该拿出来大家一起欣赏，而不是被锁起来，我们必须"},{"uid":"2630687672","name":"郁金香没有我银金香","ts":"2026-09-02 01:23:51","text":"污布遛嘚锅买 妥买噫哇，喏以切俢大肛喏仨罢起，嘿竖肛涅裂隙！ 跌 咋嘶撸歪捏 次歪妞 起买涂买噫哇！喏噫姬酥大扒不落伪咪"},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","ts":"2026-04-07 17:25:03","text":"企鹅群有九个结局。 群主和管理员掌握了所有话语权，他们可以随意处罚敢违逆他们的群员。 入群途径被封锁，群搜索被屏蔽，层层"},{"uid":"209379771","name":"买了日系熟女抱枕寄来的是高市早苗","ts":"2026-11-24 15:29:47","text":"如果你惹怒了我，握就会发送火影手游11周年庆啦！年度高招S漩涡鸣人「阳之力」即将登场！还有免费S忍卡卡西•带土，3000"},{"uid":"1627058964","name":"苍生无言，侠为其声","ts":"2026-06-19 13:07:56","text":"显卡供电电路烧了，导致显卡也烧了，第一个方案是修主板换显卡，要1600，第二个方案是他找熟人去联想客服换主板，要2700"},{"uid":"1627058964","name":"苍生无言，侠为其声","ts":"2026-09-22 14:07:44","text":"群主发的黄桃收到了，但是有点不老实，一直在拳击我，总之谢谢群主了，希望其他群员也能在中秋节之前收到这种礼品"},{"uid":"1352145816","name":"wang","ts":"2026-03-31 15:54:21","text":"马波～马波～我摸进林马波～ 谁再敢诋毁我们35块大学生，我就会在波罗的海DLC发布当天狠狠地使用预备役在林子里肘击他😡"},{"uid":"1352145816","name":"wang","ts":"2026-11-05 09:30:20","text":"我睡觉的时候挂着ea下ttf2，以为下一晚上怎么也下完了，结果刚一看莫名其妙暂停了，只下了一点点"},{"uid":"3215167353","name":"鼹鼠","ts":"2026-08-20 14:37:31","text":"当我还是个孩子的时候，人们常说，重要的不是目的地，而是路上的风景。不过话又说回来，如果终点就是你本身，你还会不会这么想呢"},{"uid":"3215167353","name":"鼹鼠","ts":"2026-08-20 14:37:32","text":"你好啊！我已经观察你很久了，我听说过你做那些好事儿和坏事儿。在我们艰难的时刻，一个人想要保持自我是很难的，因为你不得不选"},{"uid":"1632498290","name":"Remilia","ts":"2026-07-10 09:11:47","text":"你不是除草🐴？怎么还扣上手机了"},{"uid":"1632498290","name":"Remilia","ts":"2026-12-03 12:50:23","text":"当你对群友恶语相向时，请注意 被你骚扰但仍要坚持上班的群友是这样的 下班后和你约会逛街的群友是这样的 早上喊你起床时的群"},{"uid":"2180519541","name":"别逗你伟哥笑了","ts":"2026-11-12 10:05:08","text":"什么，你玩vrc？哦哦哦，最近vrc还挺火的，就是那个假装自己是妹子给人草的那个游戏对吧！懂得懂得，不好意思我不太玩这类"},{"uid":"2180519541","name":"别逗你伟哥笑了","ts":"2026-04-19 12:28:27","text":"嘉豪又是啥新梗，最近注意力都放在中东局势、股票大A、石油黄金上面了，真是越来越跟不上你们的潮流了 我平常不太刷国内抖音，"},{"uid":"3382483725","name":"[Anti-Rain]BabeL_Wiš'adel⁧DA☆ZE⁦","ts":"2026-07-27 12:27:50","text":"历史上的今天： “为什么要演奏春日影”三周年。 2023年7月27日，《BanG Dream! It's MyGO!!!"},{"uid":"3382483725","name":"[Anti-Rain]BabeL_Wiš'adel⁧DA☆ZE⁦","ts":"2026-05-15 16:15:14","text":"啥比Microsoft store不开windows update不让更新gaming service"},{"uid":"2361417093","name":"哞哞哞","ts":"2026-11-13 00:45:41","text":"@FZ 神人生日快乐"},{"uid":"2361417093","name":"哞哞哞","ts":"2026-10-12 14:00:54","text":"霸王茶几庆祝郑钦文夺冠买一送一 第一步 淘宝闪购搜超时免单 领一分钟免单卡 第二步 微信搜霸王茶姬 进小程序 看看附近哪"},{"uid":"2454317069","name":"yy（wyf即刻自刎归天）","ts":"2026-03-27 11:31:33","text":"主线我看到桃乐丝带火龙进城那块 活动的话感觉一周年那个写的还行"},{"uid":"2454317069","name":"yy（wyf即刻自刎归天）","ts":"2026-10-29 11:17:32","text":"图一（樱花庄的宠物女孩） 声优败犬 图三（败犬女主太多了） 大胃袋败犬 图四并非败犬 图六 败犬中的败犬 图七 典型败犬"},{"uid":"3101300450","name":"FZ","ts":"2026-05-25 22:16:59","text":"我最讨厌的就是事后道歉😡👊（猛砸桌）😤😤😤（猛喘气）😡杀！😡😡😡杀！！！！！！😡😡杀！！..........😤😤😤（踱步"},{"uid":"3101300450","name":"FZ","ts":"2026-05-11 22:00:50","text":"@全体成员 断箭 鹅友内卫专精与美团海军专精解包 大家好！我带着更多关于即将推出的规格的信息回来了！今天，我发现了美国海"},{"uid":"617060622","name":"红魔馆势力是一只蠢果","ts":"2026-10-22 18:29:59","text":"以前甘草片还让卖的时候蠢果是买甘草片含着，但是那个东西是真的味蕾毁灭者"},{"uid":"617060622","name":"红魔馆势力是一只蠢果","ts":"2026-10-01 00:26:19","text":"求群友救济喵，10月份到现在一顿饭都没吃过喵，人现在也是过得越来越落魄了喵，10月份以来就没睡过一次觉喵，真不知道这个社"},{"uid":"2944491541","name":"Q群管家","ts":"2026-04-05 20:12:08","text":"据联合早报消息，美国总统唐纳德特朗普被俄罗斯极右组织光头党成员维亚切斯拉夫·巴兰尼科夫刺杀，现已被送入沃尔特里德国家军事"},{"uid":"2944491541","name":"Q群管家","ts":"2026-03-20 15:36:22","text":"地球Online4月更新公告： 已自动更新并订阅以下内容外观套装-增殖的G 让你家中的小爬虫都变成美洲大蠊！ 新增dlc"},{"uid":"2653872567","name":"打不溜","ts":"2026-08-25 16:53:30","text":"「Tu160」和「Kh31」互相碰撞就是能产生假想质量爆发的「虚式·核突击」 但此时空中的「Kh31」与当时绕场一圈击中"},{"uid":"2653872567","name":"打不溜","ts":"2026-10-26 22:54:44","text":"我国为什么会在现在现在接收新的伊尔78加油机? A.机队规模不断扩大，运油20产能不足无法补充其缺口 B.我国现在仍有许"},{"uid":"2213881813","name":"懿逝、","ts":"2026-08-02 00:37:12","text":"你说的对，但是 让你们看看力量的差距！🔪🖤😡🖤🗡️⛏️启示录号角！ 怎么能让你得逞！💙😠❤️🗡→ 💙😨❤ 🗡纳尼？ 🖤😡"},{"uid":"2213881813","name":"懿逝、","ts":"2026-08-25 19:19:20","text":"小朋友们好！ 今晚八点，由教育部、中宣部、中央电视台联合制作的《开学第一课》将于八点播出，请小朋友们在家长的陪同下准时观"},{"uid":"164774283","name":"Afu","ts":"2026-12-05 00:55:52","text":"逐隊注意啦😠❗️怪物當咧對十點鐘方向緊緊衝過來矣❗️❗️😠數量是…四十三隻丘丘人😥，三隻丘丘岩盔王…長相跟頂擺報告的仝款"},{"uid":"164774283","name":"Afu","ts":"2026-12-14 10:15:11","text":"12月14日凌晨急电：Battle Stage Games总部被自称“无名者”的组织袭击，服务器机房焚毁，大量数据丢失。"},{"uid":"3487093244","name":"末已成洲","ts":"2026-09-19 00:20:55","text":"我超威，房间第一次出现蟑螂，这玩意儿我怕打死了，冒出来一堆"},{"uid":"3487093244","name":"末已成洲","ts":"2026-09-20 00:35:35","text":"好消息是昨天的蟑螂抓到了，而且不是蟑螂，坏消息是这玩意爬我毛巾里去了，不知道住多久了，我还没发现，往脸上擦了要死要死"},{"uid":"1527109126","name":"别调P","ts":"2026-09-20 12:25:00","text":"群里面有没有懂电脑的？ 我今天上班发现电脑屏幕右下角写的是星期日？这是什么情况"},{"uid":"1527109126","name":"别调P","ts":"2026-05-10 18:17:28","text":"女生开始冷掉会有的迹象： 1. 不再主动找你说话 2. 你心情不好不再哄你 3. 不关心你 4. 肌肉松弛瞳孔散大 5."},{"uid":"3467230187","name":"南宫糸榷","ts":"2026-05-15 09:04:41","text":"今天是5月15号，是里想奈的生日，转发这条消息到5个群，就会有个黑长直妹妹说要和你结婚，我试过了是假的，而且还会被群友骂"},{"uid":"3467230187","name":"南宫糸榷","ts":"2026-12-01 08:38:04","text":"求群友救济喵，12月份到现在一顿饭都没吃过喵，人现在也是过得越来越落魄了喵，12月份以来就没睡过一次觉喵，真不知道这个社"},{"uid":"1951380840","name":"黑玫瑰ら.Rose°","ts":"2026-11-13 00:45:45","text":"@FZ 神人生日快乐"},{"uid":"1951380840","name":"黑玫瑰ら.Rose°","ts":"2026-12-16 02:40:17","text":"不过我这一套是i5 14400f 铭瑄b760i 万丽雪狐4070s 超频3rx630 tt玲珑650w 幻光戟ddr4"},{"uid":"323783165","name":"Kinpika","ts":"2026-07-31 23:32:48","text":"马上要到建军节了，群主我想确认一下我们的建军节礼物是不是 96A模型1:26 99A模型1:26 歼-11B模型1:48"},{"uid":"323783165","name":"Kinpika","ts":"2026-08-01 18:08:28","text":"中国人能飞✈️✈️✈️✈️✈️✈️✈️✈️ 中国人能飞🚀🚀🚀🚀🚀🚀🚀🚀 中国人能飞🚁🚁🚁🚁🚁🚁🚁🚁 黄皮肤才对🧏🧏🧏🧏🧏"},{"uid":"296662647","name":"要是让我积极进取就好了","ts":"2026-08-04 03:01:39","text":"资源导出指令 (exportassets) 极其消耗服务器性能且耗时较长。 为了防止服务器卡死或超时，请直接在服务器控制"},{"uid":"296662647","name":"要是让我积极进取就好了","ts":"2026-08-05 13:27:04","text":"boss: 查看 Boss 击杀进度 buff: 给玩家添加Buff butcher: 杀灭所有敌对生物 exporta"},{"uid":"2100258399","name":"基米奈","ts":"2026-12-23 20:16:01","text":"搜了一下，网上压根没有「哈基米爱追卡车轮胎」这个梗。 这听着反而更像你平时刷到的小猫（或者狗狗）爱追车轮的真实日常，被硬"},{"uid":"2100258399","name":"基米奈","ts":"2026-12-24 09:20:35","text":"刚去查了一下，原来莉莉·格蕾丝是新联邦的调香师兼心理疗愈师，衍射佩枪、能切美梦和梦魇双形态，共鸣能力叫「绮梦织香」，既能"},{"uid":"840702629","name":"vox轰噪引擎","ts":"2026-10-29 23:56:27","text":"找不到工作没关系，有关系的已经找到了"},{"uid":"840702629","name":"vox轰噪引擎","ts":"2026-10-31 00:25:59","text":"我知道上次飞鹰500是怎么炸三个的了"}],"nick_changes":[{"uid":"1497240827","names":["你已被移出群聊。                                   ,","群撕裂虫，时不时来摧毁群友工厂","喵的!击中友军!","//////侦测发现超级地球//////","群蜥蜴多哥，时不时给群里叼个核废料        .","群部落老哥，时不时来群里吃点有毒垃圾","群老农，时不时把群友烧成草木灰","每日极端天气下生长的奇花异草","每日极端天气+奇花异草"],"current":"你已被移出群聊。                                   ,","msg_count":1393},{"uid":"2448378685","names":["挖矿不关连锁导致女大舍友全身酸痛","Shirato Koyomi","她说人多以为有我","Yasaka Menoa","复合子个体","她说下次人少再喊我","Not Safe For Work","她说是大出血流血流黑的","白渡 小咏"],"current":"挖矿不关连锁导致女大舍友全身酸痛","msg_count":28202},{"uid":"3121342626","names":["超车打双闪，左右都能转","【鹰】位置暴露……正在扫描移动单位","累了那就偷点懒，没钱那就偷电缆，今日铜价","小时候没上兴趣班，长大了没兴趣上班","正态分布的反义词是不是萝莉集合","极乐世界的反义词，不就是非极悲世界吗","全糖是0脂肪，全脂肪是0糖，膨化属于非油炸","我看你就是，欧阳失了偏旁，慕容没有根基","南北朝的南梁是真的南梁还是真的是南北朝"],"current":"超车打双闪，左右都能转","msg_count":769},{"uid":"209379771","names":["买了日系熟女抱枕寄来的是高市早苗","成为青楼高手","吃肉最棒了","她开摄影会教我摄影道理","bwbml六开大败而望周知","她说她都吃药了","她说她都吃药了为什么还在意那天被多少人摄"],"current":"买了日系熟女抱枕寄来的是高市早苗","msg_count":13495},{"uid":"1909794429","names":["她喜欢比赛挑单","叼嘿叼爆个洗佛隆","她说口渴我一急把茶倒她嘴里了","蜂蜜水喝了的话，脚步会更加轻快","叼爆你个臭嗨","叼爆你个臭嘿"],"current":"她喜欢比赛挑单","msg_count":12947},{"uid":"3609319427","names":["学校的你超萌","茶道萧雪鎏百江","她说卖是为了养我","那天人多没轮到我"],"current":"学校的你超萌","msg_count":14258},{"uid":"577430840","names":["若葉睦","蒋介龟的石头","\"妈\"通过扫描你分享的二维码加入群"],"current":"若葉睦","msg_count":10967},{"uid":"2624339521","names":["曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","景德镇倒映她","足小子假交"],"current":"曼波波波哈基米莫南北路多阿西嘎哈椰果奶龙","msg_count":9344},{"uid":"2361417093","names":["哞哞哞","关注塔菲喵","来逗你伟哥哭了"],"current":"哞哞哞","msg_count":5753},{"uid":"3101300450","names":["FZ","你已被移出群聊                          ","你已被移出群聊"],"current":"FZ","msg_count":4279}],"meta":{"口径":"只统计文字消息，图片/表情包/动画表情不落文本，未计入","src":"QQ 历史接口 933591170 全量分页拉取","gen":"2026-12-24 16:34:15"}};
+</script>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const fmt = n => n.toLocaleString('en-US');
+
+/* 数字滚动 */
+document.querySelectorAll('[data-c]').forEach(el=>{
+  const target = +el.dataset.c, dur = 900;
+  const t0 = performance.now();
+  (function step(t){
+    const p = Math.min(1,(t-t0)/dur);
+    const e = 1-Math.pow(1-p,3);
+    el.textContent = fmt(Math.round(target*e));
+    if(p<1) requestAnimationFrame(step);
+  })(t0);
+});
+
+/* 01 日历 */
+(function(){
+  const map = new Map(D.daily.map(d=>[d.date,d.count]));
+  const start = new Date('2026-03-12T00:00:00'), end = new Date('2026-12-24T00:00:00');
+  const cal = $('#cal'); let max=0; D.daily.forEach(d=>{if(d.count>max)max=d.count});
+  const lv = c => c===0?0: c<200?1: c<600?2: c<1200?3:4;
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const ds = d.toISOString().slice(0,10);
+    const c = map.get(ds)||0;
+    const i = document.createElement('i');
+    i.dataset.l = lv(c); i.dataset.d = ds; i.dataset.c = c;
+    cal.appendChild(i);
+  }
+  const info = $('#calinfo');
+  cal.addEventListener('click', e=>{
+    const i = e.target.closest('i'); if(!i) return;
+    const c = +i.dataset.c;
+    info.textContent = i.dataset.d + '　' + (c? fmt(c)+' 条' : '这天没有任何文字记录');
+  });
+  cal.addEventListener('mouseover', e=>{
+    const i = e.target.closest('i'); if(!i) return;
+    info.textContent = i.dataset.d + '　' + ((+i.dataset.c)? fmt(+i.dataset.c)+' 条':'无记录');
+  });
+  const miss = D.total.missing_days||[];
+  $('#calnote').textContent = '　缺口 '+miss.length+' 天';
+})();
+
+/* 02 发言榜 + 档案 */
+(function(){
+  const rank = $('#rank'); const max = D.top_speakers[0].count;
+  D.top_speakers.forEach((s,i)=>{
+    const row = document.createElement('div');
+    row.className='row'; row.dataset.uid = s.uid;
+    row.innerHTML = '<span class="p">'+(i+1)+'</span>'+
+      '<span class="nm"><span class="bar" style="width:'+(s.count/max*100).toFixed(1)+'%"></span>'+esc(s.name)+'</span>'+
+      '<span class="n">'+fmt(s.count)+'</span>';
+    rank.appendChild(row);
+  });
+  const dos = $('#dossier');
+  const owl = new Map(D.night_owls.map(o=>[o.uid,o]));
+  const nk = new Map(D.nick_changes.map(n=>[n.uid,n]));
+  const cls = {};
+  D.classics.forEach(c=>{ (cls[c.uid] = cls[c.uid]||[]).push(c); });
+  rank.addEventListener('click', e=>{
+    const row = e.target.closest('.row'); if(!row) return;
+    rank.querySelectorAll('.row').forEach(r=>r.classList.toggle('on', r===row));
+    const uid = row.dataset.uid;
+    const s = D.top_speakers.find(x=>x.uid===uid);
+    const o = owl.get(uid), n = nk.get(uid), cs = cls[uid]||[];
+    let h = '<h3>'+esc(s.name)+'</h3><div class="kv">'+
+      '<div><b>'+fmt(s.count)+'</b><span>条</span></div>'+
+      '<div><b>'+fmt(s.chars)+'</b><span>字符</span></div>'+
+      '<div><b>'+s.avg_len+'</b><span>平均每条</span></div>'+
+      (o? '<div><b>'+(o.ratio*100).toFixed(1)+'%</b><span>凌晨占比</span></div>':'')+
+      '</div>';
+    if(n){
+      h += '<div class="nicks">'+n.names.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>';
+    }
+    if(cs.length){
+      h += cs.map(c=>'<div class="quote">'+esc(c.text)+'<time>'+c.ts+'</time></div>').join('');
+    } else {
+      h += '<p class="note" style="margin-top:12px">这位没被选进经典言论，凑不够长句。</p>';
+    }
+    dos.innerHTML = h; dos.classList.add('show');
+    dos.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+})();
+
+/* 03 作息 */
+(function(){
+  const c = $('#clock'); const max = Math.max(...D.hourly.map(h=>h.count));
+  D.hourly.forEach(h=>{
+    const d = document.createElement('div');
+    d.style.height = (h.count/max*100)+'%';
+    d.dataset.h = h.hour; d.dataset.c = h.count;
+    c.appendChild(d);
+  });
+  const info = $('#clockinfo');
+  c.addEventListener('mouseover', e=>{
+    const d = e.target.closest('div'); if(!d||!d.dataset.h) return;
+    const h = +d.dataset.h;
+    info.textContent = h+' 点　'+fmt(+d.dataset.c)+' 条　占全天 '+((+d.dataset.c)/D.total.total_messages*100).toFixed(2)+'%';
+  });
+  const peak = D.hourly.slice().sort((a,b)=>b.count-a.count)[0];
+  info.textContent = '高峰 '+peak.hour+' 点，'+fmt(peak.count)+' 条。';
+  const pair = (el, arr, f) => arr.forEach((o,i)=>{
+    const d = document.createElement('div');
+    d.className='pair';
+    d.innerHTML = '<span class="who">'+(i+1)+'. '+f(o)+'</span><span class="n">'+fmt(o.count!==undefined?o.count:o.total)+'</span>';
+    el.appendChild(d);
+  });
+  const ow = $('#owls');
+  pair(ow, D.night_owls, o=>esc(o.name)+'　<span style="color:var(--ink3);font-size:12px">'+fmt(o.total)+' 条里 '+fmt(o.night)+' 条在凌晨</span>');
+  ow.querySelectorAll('.n').forEach((n,i)=>{ n.textContent = (D.night_owls[i].ratio*100).toFixed(1)+'%'; });
+  pair($('#verbose'), D.verbose, o=>esc(o.name)+'　<span style="color:var(--ink3);font-size:12px">'+fmt(o.count)+' 条，平均</span>');
+  $('#verbose').querySelectorAll('.n').forEach((n,i)=>{ n.textContent = D.verbose[i].avg_len; });
+  pair($('#lurkers'), D.lurkers, o=>esc(o.name));
+  /* 每月 */
+  const mon = $('#mon');
+  const mmax = Math.max(...D.monthly.map(m=>m.count));
+  D.monthly.forEach(m=>{
+    const d = document.createElement('div');
+    d.className='pair';
+    d.innerHTML = '<span class="who">'+m.month+'　<span style="color:var(--ink3);font-size:12px">'+m.users+' 人</span>'+
+      '<span style="display:inline-block;height:8px;background:var(--red);opacity:.35;width:'+(m.count/mmax*120).toFixed(0)+'px;margin-left:8px;vertical-align:middle"></span></span>'+
+      '<span class="n">'+fmt(m.count)+'</span>';
+    mon.appendChild(d);
+  });
+})();
+
+/* 04 @ */
+(function(){
+  const fill = (id, arr, f) => {
+    const el = document.getElementById(id);
+    arr.forEach((x,i)=>{
+      const d = document.createElement('div');
+      d.className='pair';
+      d.innerHTML = '<span class="who">'+(i+1)+'. '+f(x)+'</span><span class="n">'+fmt(x.count)+'</span>';
+      el.appendChild(d);
+    });
+  };
+  fill('p1', D.at_out, x=>esc(x.name));
+  fill('p2', D.at_in, x=>esc(x.name));
+  fill('p3', D.at_pairs, x=>esc(x.a_name)+' ⇄ '+esc(x.b_name));
+  $('#attabs').addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    $('#attabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+    document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id===b.dataset.p));
+  });
+})();
+
+/* 05 词 */
+(function(){
+  const cloud = $('#cloud'); const info = $('#wordinfo');
+  const peak = D.peak_moments||{};
+  D.catchphrases.forEach((w,i)=>{
+    const b = document.createElement('button');
+    const size = 15 + Math.max(0, 26 - i*1.3);
+    b.style.fontSize = size+'px';
+    b.innerHTML = esc(w.word)+'<span class="w">'+w.count+'</span>';
+    b.dataset.w = w.word; b.dataset.c = w.count;
+    cloud.appendChild(b);
+  });
+  const words = $('#words');
+  D.words.slice(0,60).forEach((w,i)=>{
+    const b = document.createElement('button');
+    b.style.fontSize = (13 + Math.max(0, 14 - i*0.2))+'px';
+    b.innerHTML = esc(w.word)+'<span class="w">'+w.count+'</span>';
+    words.appendChild(b);
+  });
+  cloud.addEventListener('click', e=>{
+    const b = e.target.closest('button'); if(!b) return;
+    cloud.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+    const w = b.dataset.w;
+    let t = '「'+w+'」全年出现 '+fmt(+b.dataset.c)+' 次';
+    const p = peak[w];
+    if(p) t += '，最狠的一天是 '+p.date+'，那天 '+p.count+' 次';
+    info.textContent = t + '。';
+  });
+})();
+
+/* 06 复读机 */
+(function(){
+  const rep = $('#rep'); const arr = D.repeats_by_msgs;
+  arr.slice(0,14).forEach(r=>{
+    const d = document.createElement('div');
+    d.className='r';
+    d.innerHTML = '<span class="t">'+esc(r.text)+'</span><span class="m">'+fmt(r.messages)+' 条　最长连击 '+r.max_streak+'　'+r.date+'</span>';
+    rep.appendChild(d);
+  });
+  const flood = $('#flood');
+  $('#floodbtn').addEventListener('click', ()=>{
+    flood.innerHTML=''; flood.style.display='block';
+    const top = arr[0];
+    const txt = top.max_streak>=6? top.text : '羡慕';
+    for(let i=0;i<60;i++){
+      const s = document.createElement('span');
+      s.textContent = txt;
+      s.style.left = Math.random()*96+'%';
+      s.style.top = (-20 - Math.random()*60)+'vh';
+      s.style.fontSize = (16+Math.random()*30)+'px';
+      s.style.animationDelay = (Math.random()*0.9)+'s';
+      flood.appendChild(s);
+    }
+  });
+  $('#clearflood').addEventListener('click', ()=>{ flood.innerHTML=''; flood.style.display='none'; });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ flood.innerHTML=''; flood.style.display='none'; } });
+})();
+
+/* 07 抽卡 */
+(function(){
+  const pool = D.classics;
+  const q = $('#slotq'), by = $('#slotby'), slot = $('#slot');
+  const show = c => {
+    q.textContent = c.text;
+    by.textContent = c.name + ' · ' + c.ts;
+  };
+  $('#roll').addEventListener('click', ()=>{
+    slot.classList.add('roll');
+    setTimeout(()=>{ show(pool[Math.floor(Math.random()*pool.length)]); slot.classList.remove('roll'); }, 120);
+  });
+  $('#roll10').addEventListener('click', ()=>{
+    let n=0;
+    const t = setInterval(()=>{
+      show(pool[Math.floor(Math.random()*pool.length)]);
+      slot.classList.remove('roll');
+      if(++n>=10) clearInterval(t);
+    }, 160);
+    slot.classList.add('roll');
+  });
+  show(pool[0]);
+})();
+
+/* 08 名片 */
+(function(){
+  const el = $('#nicks');
+  D.nick_changes.forEach(n=>{
+    const d = document.createElement('div');
+    d.className='mk';
+    const names = n.names.map(x => x===n.current ? '<b>'+esc(x)+'</b>' : esc(x)).join(' → ');
+    d.innerHTML = '<div class="u">uid '+n.uid+'　换了 '+n.names.length+' 次</div><div class="list">'+names+'</div>';
+    el.appendChild(d);
+  });
+})();
+
+function esc(s){
+  return String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+})();
+</script>
+</body>
+</html>
